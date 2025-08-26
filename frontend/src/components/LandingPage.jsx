@@ -55,8 +55,12 @@ export const LandingPage = () => {
 
   if (showSuccess) {
     return (
-      <div className="min-h-screen bg-gray-950 pt-20">
-        <div className="container mx-auto px-6 py-12">
+      <div className="min-h-screen pt-20" style={{background: '#111111'}}>
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-20 right-20 w-64 h-64 bg-purple-600/10 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-20 left-20 w-80 h-80 bg-purple-500/8 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
+        </div>
+        <div className="container mx-auto px-6 py-12 relative z-10">
           <SuccessState userData={successData} />
         </div>
       </div>
