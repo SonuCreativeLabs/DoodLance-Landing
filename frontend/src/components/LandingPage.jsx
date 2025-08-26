@@ -519,63 +519,68 @@ export const LandingPage = () => {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="py-20 px-6">
-        <div className="container mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-16">
+      <section id="faq" className="py-20 px-6 relative" style={{background: '#0C0C0C'}}>
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-20 left-10 w-64 h-64 bg-purple-600/5 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-20 right-10 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
+        </div>
+        
+        <div className="container mx-auto relative z-10">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 bg-gradient-to-r from-white to-purple-200 bg-clip-text text-transparent">
             Frequently Asked Questions
           </h2>
           
           <Accordion type="single" collapsible className="max-w-3xl mx-auto">
-            <AccordionItem value="early-access" className="border-gray-700">
-              <AccordionTrigger className="text-white hover:text-purple-400">
+            <AccordionItem value="early-access" className="border-purple-500/20 mb-4 rounded-2xl overflow-hidden bg-gradient-to-r from-gray-800/30 to-gray-900/30 backdrop-blur-sm">
+              <AccordionTrigger className="text-white hover:text-purple-300 px-6 py-4 text-left transition-all duration-300 hover:bg-purple-500/10">
                 When is early access?
               </AccordionTrigger>
-              <AccordionContent className="text-gray-400">
+              <AccordionContent className="text-gray-300 px-6 pb-4 text-base">
                 Soon. Join to get notified first and receive bonus Dood Coins at launch.
               </AccordionContent>
             </AccordionItem>
             
-            <AccordionItem value="free" className="border-gray-700">
-              <AccordionTrigger className="text-white hover:text-purple-400">
+            <AccordionItem value="free" className="border-purple-500/20 mb-4 rounded-2xl overflow-hidden bg-gradient-to-r from-gray-800/30 to-gray-900/30 backdrop-blur-sm">
+              <AccordionTrigger className="text-white hover:text-purple-300 px-6 py-4 text-left transition-all duration-300 hover:bg-purple-500/10">
                 Is the waitlist free?
               </AccordionTrigger>
-              <AccordionContent className="text-gray-400">
+              <AccordionContent className="text-gray-300 px-6 pb-4 text-base">
                 Yes, and you'll get bonus Dood Coins at launch for being an early supporter.
               </AccordionContent>
             </AccordionItem>
             
-            <AccordionItem value="both-roles" className="border-gray-700">
-              <AccordionTrigger className="text-white hover:text-purple-400">
+            <AccordionItem value="both-roles" className="border-purple-500/20 mb-4 rounded-2xl overflow-hidden bg-gradient-to-r from-gray-800/30 to-gray-900/30 backdrop-blur-sm">
+              <AccordionTrigger className="text-white hover:text-purple-300 px-6 py-4 text-left transition-all duration-300 hover:bg-purple-500/10">
                 Can I both hire and work?
               </AccordionTrigger>
-              <AccordionContent className="text-gray-400">
+              <AccordionContent className="text-gray-300 px-6 pb-4 text-base">
                 Yes. Switch roles in the same app. One account for everything.
               </AccordionContent>
             </AccordionItem>
             
-            <AccordionItem value="payments" className="border-gray-700">
-              <AccordionTrigger className="text-white hover:text-purple-400">
+            <AccordionItem value="payments" className="border-purple-500/20 mb-4 rounded-2xl overflow-hidden bg-gradient-to-r from-gray-800/30 to-gray-900/30 backdrop-blur-sm">
+              <AccordionTrigger className="text-white hover:text-purple-300 px-6 py-4 text-left transition-all duration-300 hover:bg-purple-500/10">
                 How are payments handled?
               </AccordionTrigger>
-              <AccordionContent className="text-gray-400">
+              <AccordionContent className="text-gray-300 px-6 pb-4 text-base">
                 Escrow protects both sides. Client money is held safely until work is completed to satisfaction.
               </AccordionContent>
             </AccordionItem>
             
-            <AccordionItem value="services" className="border-gray-700">
-              <AccordionTrigger className="text-white hover:text-purple-400">
+            <AccordionItem value="services" className="border-purple-500/20 mb-4 rounded-2xl overflow-hidden bg-gradient-to-r from-gray-800/30 to-gray-900/30 backdrop-blur-sm">
+              <AccordionTrigger className="text-white hover:text-purple-300 px-6 py-4 text-left transition-all duration-300 hover:bg-purple-500/10">
                 What kinds of services?
               </AccordionTrigger>
-              <AccordionContent className="text-gray-400">
+              <AccordionContent className="text-gray-300 px-6 pb-4 text-base">
                 From developers and designers to appliance repair, photographers, and event hosts. If it's a skill someone needs, it's on DoodLance.
               </AccordionContent>
             </AccordionItem>
             
-            <AccordionItem value="dood-coins" className="border-gray-700">
-              <AccordionTrigger className="text-white hover:text-purple-400">
+            <AccordionItem value="dood-coins" className="border-purple-500/20 mb-4 rounded-2xl overflow-hidden bg-gradient-to-r from-gray-800/30 to-gray-900/30 backdrop-blur-sm">
+              <AccordionTrigger className="text-white hover:text-purple-300 px-6 py-4 text-left transition-all duration-300 hover:bg-purple-500/10">
                 How do Dood Coins work?
               </AccordionTrigger>
-              <AccordionContent className="text-gray-400">
+              <AccordionContent className="text-gray-300 px-6 pb-4 text-base">
                 Earn for signups, referrals, and completed jobs. Redeem on-platform for discounts, premium features, or cash out.
               </AccordionContent>
             </AccordionItem>
@@ -584,36 +589,56 @@ export const LandingPage = () => {
       </section>
 
       {/* Final CTA */}
-      <section className="py-20 px-6 bg-gradient-to-r from-purple-900 to-purple-800">
-        <div className="container mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+      <section className="py-20 px-6 relative overflow-hidden" style={{background: 'linear-gradient(135deg, #6B46C1, #5E35B1)'}}>
+        {/* Animated Background Elements */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute -top-32 -right-32 w-96 h-96 bg-white/10 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-white/10 rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}}></div>
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/5 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div className="container mx-auto text-center relative z-10">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white animate-fade-in-up">
             Be first when DoodLance launches in your area.
           </h2>
-          <p className="text-xl text-purple-200 mb-8 max-w-2xl mx-auto">
+          <p className="text-xl text-purple-100 mb-8 max-w-2xl mx-auto animate-fade-in-up" style={{animationDelay: '0.2s'}}>
             Join thousands of early users getting ready to transform how local work gets done.
           </p>
           <Button 
             onClick={scrollToForm}
             size="lg"
-            className="bg-white text-purple-800 hover:bg-gray-100 px-8 py-4 rounded-xl text-lg font-semibold transition-all transform hover:scale-105"
+            className="group bg-white text-purple-800 hover:bg-purple-50 px-10 py-4 rounded-2xl text-lg font-semibold transition-all duration-300 transform hover:scale-110 hover:shadow-2xl animate-fade-in-up relative overflow-hidden"
+            style={{animationDelay: '0.4s'}}
           >
-            Join Early Access
-            <ArrowRight className="ml-2 w-5 h-5" />
+            <span className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+            <span className="relative flex items-center">
+              Join Early Access
+              <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-2 transition-transform duration-300" />
+            </span>
           </Button>
         </div>
       </section>
 
       {/* Signup Form */}
       {showForm && (
-        <section id="signup-form" className="py-20 px-6 bg-gray-950">
-          <div className="container mx-auto">
+        <section id="signup-form" className="py-20 px-6 relative" style={{background: '#0A0A0A'}}>
+          <div className="absolute inset-0 overflow-hidden">
+            <div className="absolute top-10 left-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl"></div>
+            <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+          </div>
+          <div className="container mx-auto relative z-10">
             <WaitlistForm onSuccess={handleFormSuccess} />
           </div>
         </section>
       )}
 
       {/* Footer */}
-      <footer className="bg-gray-900 border-t border-gray-800 py-16 px-6">
+      <footer className="relative overflow-hidden" style={{background: '#080808', borderTop: '1px solid rgba(107, 70, 193, 0.2)'}}>
+        {/* Footer Background Elements */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-purple-500/50 to-transparent"></div>
+          <div className="absolute bottom-0 right-0 w-64 h-64 bg-purple-600/5 rounded-full blur-3xl"></div>
+        </div>
         <div className="container mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {/* Brand */}
