@@ -377,67 +377,85 @@ export const LandingPage = () => {
             backgroundSize: '50px 50px'
           }}></div>
         </div>
-        <div className="container mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-16">
+        <div className="container mx-auto relative z-10">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 bg-gradient-to-r from-white to-purple-200 bg-clip-text text-transparent">
             Features That Matter
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <Card className="bg-gray-800 border-gray-700 hover:border-purple-500 transition-all duration-300 hover:transform hover:-translate-y-2">
-              <CardContent className="p-6">
-                <Search className="w-12 h-12 text-purple-400 mb-4" />
-                <h3 className="text-xl font-semibold mb-3">AI Search & Match</h3>
-                <p className="text-gray-400">
+            <Card className="group relative overflow-hidden bg-gradient-to-br from-gray-800/60 to-gray-900/60 backdrop-blur-sm border-purple-500/20 hover:border-purple-400/50 transition-all duration-500 hover:transform hover:-translate-y-3 hover:shadow-2xl hover:shadow-purple-500/20">
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <CardContent className="p-6 relative z-10">
+                <div className="mb-4 p-3 bg-gradient-to-r from-purple-600/20 to-purple-700/20 rounded-2xl w-fit group-hover:scale-110 transition-transform duration-300">
+                  <Search className="w-8 h-8 text-purple-400" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3 text-white group-hover:text-purple-200 transition-colors">AI Search & Match</h3>
+                <p className="text-gray-400 group-hover:text-gray-300 transition-colors">
                   Smart AI understands your needs and connects you with the perfect local expert instantly.
                 </p>
               </CardContent>
             </Card>
             
-            <Card className="bg-gray-800 border-gray-700 hover:border-purple-500 transition-all duration-300 hover:transform hover:-translate-y-2">
-              <CardContent className="p-6">
-                <Shield className="w-12 h-12 text-purple-400 mb-4" />
-                <h3 className="text-xl font-semibold mb-3">Escrow Payments</h3>
-                <p className="text-gray-400">
+            <Card className="group relative overflow-hidden bg-gradient-to-br from-gray-800/60 to-gray-900/60 backdrop-blur-sm border-purple-500/20 hover:border-purple-400/50 transition-all duration-500 hover:transform hover:-translate-y-3 hover:shadow-2xl hover:shadow-purple-500/20">
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <CardContent className="p-6 relative z-10">
+                <div className="mb-4 p-3 bg-gradient-to-r from-purple-600/20 to-purple-700/20 rounded-2xl w-fit group-hover:scale-110 transition-transform duration-300">
+                  <Shield className="w-8 h-8 text-purple-400" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3 text-white group-hover:text-purple-200 transition-colors">Escrow Payments</h3>
+                <p className="text-gray-400 group-hover:text-gray-300 transition-colors">
                   Client money is protected until work is done. Safe for everyone.
                 </p>
               </CardContent>
             </Card>
             
-            <Card className="bg-gray-800 border-gray-700 hover:border-purple-500 transition-all duration-300 hover:transform hover:-translate-y-2">
-              <CardContent className="p-6">
-                <Coins className="w-12 h-12 text-purple-400 mb-4" />
-                <h3 className="text-xl font-semibold mb-3">Dood Coins Rewards</h3>
-                <p className="text-gray-400">
+            <Card className="group relative overflow-hidden bg-gradient-to-br from-gray-800/60 to-gray-900/60 backdrop-blur-sm border-purple-500/20 hover:border-purple-400/50 transition-all duration-500 hover:transform hover:-translate-y-3 hover:shadow-2xl hover:shadow-purple-500/20">
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <CardContent className="p-6 relative z-10">
+                <div className="mb-4 p-3 bg-gradient-to-r from-purple-600/20 to-purple-700/20 rounded-2xl w-fit group-hover:scale-110 transition-transform duration-300">
+                  <Coins className="w-8 h-8 text-purple-400" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3 text-white group-hover:text-purple-200 transition-colors">Dood Coins Rewards</h3>
+                <p className="text-gray-400 group-hover:text-gray-300 transition-colors">
                   Earn rewards for referrals, timely delivery, and verified profiles.
                 </p>
               </CardContent>
             </Card>
             
-            <Card className="bg-gray-800 border-gray-700 hover:border-purple-500 transition-all duration-300 hover:transform hover:-translate-y-2">
-              <CardContent className="p-6">
-                <Smartphone className="w-12 h-12 text-purple-400 mb-4" />
-                <h3 className="text-xl font-semibold mb-3">Dual Interface</h3>
-                <p className="text-gray-400">
+            <Card className="group relative overflow-hidden bg-gradient-to-br from-gray-800/60 to-gray-900/60 backdrop-blur-sm border-purple-500/20 hover:border-purple-400/50 transition-all duration-500 hover:transform hover:-translate-y-3 hover:shadow-2xl hover:shadow-purple-500/20">
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <CardContent className="p-6 relative z-10">
+                <div className="mb-4 p-3 bg-gradient-to-r from-purple-600/20 to-purple-700/20 rounded-2xl w-fit group-hover:scale-110 transition-transform duration-300">
+                  <Smartphone className="w-8 h-8 text-purple-400" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3 text-white group-hover:text-purple-200 transition-colors">Dual Interface</h3>
+                <p className="text-gray-400 group-hover:text-gray-300 transition-colors">
                   Switch between Client and Expert modes instantly. One account for everything.
                 </p>
               </CardContent>
             </Card>
             
-            <Card className="bg-gray-800 border-gray-700 hover:border-purple-500 transition-all duration-300 hover:transform hover:-translate-y-2">
-              <CardContent className="p-6">
-                <MapPin className="w-12 h-12 text-purple-400 mb-4" />
-                <h3 className="text-xl font-semibold mb-3">Local Discovery</h3>
-                <p className="text-gray-400">
+            <Card className="group relative overflow-hidden bg-gradient-to-br from-gray-800/60 to-gray-900/60 backdrop-blur-sm border-purple-500/20 hover:border-purple-400/50 transition-all duration-500 hover:transform hover:-translate-y-3 hover:shadow-2xl hover:shadow-purple-500/20">
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <CardContent className="p-6 relative z-10">
+                <div className="mb-4 p-3 bg-gradient-to-r from-purple-600/20 to-purple-700/20 rounded-2xl w-fit group-hover:scale-110 transition-transform duration-300">
+                  <MapPin className="w-8 h-8 text-purple-400" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3 text-white group-hover:text-purple-200 transition-colors">Local Discovery</h3>
+                <p className="text-gray-400 group-hover:text-gray-300 transition-colors">
                   Map and listings tuned for nearby results. Find experts in your neighborhood.
                 </p>
               </CardContent>
             </Card>
             
-            <Card className="bg-gray-800 border-gray-700 hover:border-purple-500 transition-all duration-300 hover:transform hover:-translate-y-2">
-              <CardContent className="p-6">
-                <Star className="w-12 h-12 text-purple-400 mb-4" />
-                <h3 className="text-xl font-semibold mb-3">Reputation & Reviews</h3>
-                <p className="text-gray-400">
+            <Card className="group relative overflow-hidden bg-gradient-to-br from-gray-800/60 to-gray-900/60 backdrop-blur-sm border-purple-500/20 hover:border-purple-400/50 transition-all duration-500 hover:transform hover:-translate-y-3 hover:shadow-2xl hover:shadow-purple-500/20">
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <CardContent className="p-6 relative z-10">
+                <div className="mb-4 p-3 bg-gradient-to-r from-purple-600/20 to-purple-700/20 rounded-2xl w-fit group-hover:scale-110 transition-transform duration-300">
+                  <Star className="w-8 h-8 text-purple-400" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3 text-white group-hover:text-purple-200 transition-colors">Reputation & Reviews</h3>
+                <p className="text-gray-400 group-hover:text-gray-300 transition-colors">
                   Verified jobs build trust. Transparent ratings for quality assurance.
                 </p>
               </CardContent>
@@ -447,7 +465,8 @@ export const LandingPage = () => {
       </section>
 
       {/* Social Proof */}
-      <section className="py-12 px-6">
+      <section className="py-12 px-6 relative" style={{background: '#0D0D0D'}}>
+        <div className="absolute inset-0 bg-gradient-to-r from-purple-600/5 via-transparent to-purple-600/5"></div>
         <div className="container mx-auto text-center">
           <div className="flex flex-wrap justify-center items-center gap-6">
             <Badge className="bg-purple-900/50 text-purple-300 border-purple-700 px-4 py-2">
