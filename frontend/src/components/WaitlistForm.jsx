@@ -107,7 +107,7 @@ export const WaitlistForm = ({ onSuccess }) => {
   };
 
   return (
-    <Card className="w-full max-w-2xl mx-auto bg-gray-900 border-gray-700">
+    <Card className="w-full max-w-2xl mx-auto bg-gray-900 border-gray-700 shadow-2xl">
       <CardContent className="p-8">
         <div className="text-center mb-8">
           <h3 className="text-2xl font-bold text-white mb-2">Join Early Access</h3>
