@@ -234,14 +234,13 @@ export const LandingPage = () => {
             </Button>
           </div>
 
-          {/* Phone Mockup Visual - Enhanced */}
+          {/* Clean Search Interface - No Card */}
           <div className="relative max-w-md mx-auto animate-fade-in-up" style={{animationDelay: '0.8s'}}>
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-600/20 to-purple-500/20 rounded-3xl blur-xl transform rotate-6"></div>
-            <div className="relative bg-gradient-to-br from-gray-800 to-gray-900 rounded-3xl p-6 border border-purple-500/30 shadow-2xl backdrop-blur-sm hover:transform hover:scale-105 transition-all duration-500 group">
-              <div className="bg-gradient-to-br from-gray-700 to-gray-800 rounded-xl p-4 mb-4 border border-gray-600/50">
-                <div className="flex items-center justify-center space-x-4 mb-3">
+            <div className="relative">
+              <div className="bg-gradient-to-br from-gray-700/80 to-gray-800/80 backdrop-blur-sm rounded-2xl p-6 border border-purple-500/20 shadow-2xl hover:transform hover:scale-105 transition-all duration-500 group">
+                <div className="flex items-center justify-center space-x-4 mb-4">
                   <Badge 
-                    className="bg-gradient-to-r from-purple-600 to-purple-700 text-white cursor-pointer hover:from-purple-500 hover:to-purple-600 transition-all duration-300 transform hover:scale-110"
+                    className="bg-gradient-to-r from-purple-600 to-purple-700 text-white cursor-pointer hover:from-purple-500 hover:to-purple-600 transition-all duration-300 transform hover:scale-110 px-4 py-2"
                     onClick={() => trackEvent('toggle_role_click', { role: 'client' })}
                   >
                     Client
@@ -249,21 +248,21 @@ export const LandingPage = () => {
                   <div className="text-purple-400 font-bold text-lg animate-pulse">↔</div>
                   <Badge 
                     variant="outline" 
-                    className="border-purple-500/50 text-purple-300 cursor-pointer hover:border-purple-400 hover:text-purple-200 hover:bg-purple-500/10 transition-all duration-300 transform hover:scale-110"
+                    className="border-purple-500/50 text-purple-300 cursor-pointer hover:border-purple-400 hover:text-purple-200 hover:bg-purple-500/10 transition-all duration-300 transform hover:scale-110 px-4 py-2"
                     onClick={() => trackEvent('toggle_role_click', { role: 'expert' })}
                   >
                     Expert
                   </Badge>
                 </div>
                 
-                <div className="bg-gradient-to-r from-gray-600 to-gray-700 rounded-lg p-3 flex items-center space-x-2 border border-gray-500/30 group-hover:border-purple-500/50 transition-all duration-300">
+                <div className="bg-gradient-to-r from-gray-600/60 to-gray-700/60 backdrop-blur-sm rounded-xl p-4 flex items-center space-x-3 border border-gray-500/20 group-hover:border-purple-500/40 transition-all duration-300">
                   <Search className="w-5 h-5 text-purple-400 animate-pulse" />
-                  <span className="text-gray-200 text-sm">Find web developers near me...</span>
+                  <span className="text-gray-200 text-base flex-1">Find web developers near me...</span>
                 </div>
-              </div>
-              
-              <div className="text-center text-xs text-purple-300 font-medium">
-                AI-powered dual interface
+                
+                <div className="text-center text-sm text-purple-300 font-medium mt-4">
+                  AI-powered dual interface
+                </div>
               </div>
             </div>
           </div>
