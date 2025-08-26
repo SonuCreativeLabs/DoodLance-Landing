@@ -64,9 +64,9 @@ export const LandingPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white">
+    <div className="min-h-screen text-white" style={{background: '#111111'}}>
       {/* Sticky Navigation */}
-      <nav className="fixed top-0 w-full bg-gray-950/90 backdrop-blur-sm border-b border-gray-800 z-50">
+      <nav className="fixed top-0 w-full backdrop-blur-sm border-b border-gray-800 z-50" style={{background: 'rgba(17, 17, 17, 0.9)'}}>
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
