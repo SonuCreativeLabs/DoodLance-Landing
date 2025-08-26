@@ -307,7 +307,7 @@ export const SuccessState = ({ userData, onShareClick }) => {
   };
 
   return (
-    <Card className="w-full max-w-2xl mx-auto bg-gray-900 border-gray-700 text-center">
+    <Card className="w-full max-w-2xl mx-auto bg-gray-900 border-gray-700 text-center shadow-2xl">
       <CardContent className="p-8">
         <div className="mb-6">
           <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-purple-700 rounded-full flex items-center justify-center mx-auto mb-4">
