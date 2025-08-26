@@ -639,48 +639,63 @@ export const LandingPage = () => {
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-purple-500/50 to-transparent"></div>
           <div className="absolute bottom-0 right-0 w-64 h-64 bg-purple-600/5 rounded-full blur-3xl"></div>
         </div>
-        <div className="container mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {/* Brand */}
-            <div className="md:col-span-2">
-              <div className="flex items-center space-x-2 mb-4">
-                <div className="w-8 h-8 bg-gradient-to-r from-purple-600 to-purple-700 rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-sm">D</span>
+        
+        <div className="py-16 px-6 relative z-10">
+          <div className="container mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+              {/* Brand */}
+              <div className="md:col-span-2">
+                <div className="flex items-center space-x-3 mb-6 group">
+                  <div className="w-10 h-10 bg-gradient-to-r from-purple-600 to-purple-700 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <span className="text-white font-bold text-lg">D</span>
+                  </div>
+                  <span className="text-2xl font-bold text-white group-hover:text-purple-200 transition-colors">DoodLance</span>
                 </div>
-                <span className="text-xl font-bold text-white">DoodLance</span>
+                <p className="text-gray-300 mb-4 max-w-md text-lg leading-relaxed">
+                  Your local expert marketplace. Hire anyone. For anything. From anywhere.
+                </p>
+                <p className="text-sm text-purple-300 font-medium">
+                  Built for the local community with AI-powered matching and secure payments.
+                </p>
               </div>
-              <p className="text-gray-400 mb-4 max-w-md">
-                Your local expert marketplace. Hire anyone. For anything. From anywhere.
-              </p>
-              <p className="text-sm text-gray-500">
-                Built for the local community with AI-powered matching and secure payments.
-              </p>
+              
+              {/* Quick Links */}
+              <div>
+                <h4 className="font-semibold text-white mb-6 text-lg">Quick Links</h4>
+                <ul className="space-y-3">
+                  <li><a href="#how-it-works" className="text-gray-400 hover:text-purple-300 transition-colors duration-300 hover:translate-x-1 inline-block">How it works</a></li>
+                  <li><a href="#features" className="text-gray-400 hover:text-purple-300 transition-colors duration-300 hover:translate-x-1 inline-block">Features</a></li>
+                  <li><a href="#faq" className="text-gray-400 hover:text-purple-300 transition-colors duration-300 hover:translate-x-1 inline-block">FAQ</a></li>
+                  <li><button onClick={scrollToForm} className="text-gray-400 hover:text-purple-300 transition-colors duration-300 hover:translate-x-1 inline-block">Join Waitlist</button></li>
+                </ul>
+              </div>
+              
+              {/* Contact */}
+              <div>
+                <h4 className="font-semibold text-white mb-6 text-lg">Connect</h4>
+                <ul className="space-y-3">
+                  <li className="flex items-center space-x-2">
+                    <MapPin className="w-4 h-4 text-purple-400" />
+                    <span className="text-gray-300">Chennai, India</span>
+                  </li>
+                  <li className="flex items-center space-x-2">
+                    <Globe className="w-4 h-4 text-purple-400" />
+                    <span className="text-gray-300">hello@doodlance.com</span>
+                  </li>
+                  <li className="flex items-center space-x-2">
+                    <Star className="w-4 h-4 text-purple-400" />
+                    <span className="text-gray-300">Early Access Only</span>
+                  </li>
+                </ul>
+              </div>
             </div>
             
-            {/* Quick Links */}
-            <div>
-              <h4 className="font-semibold text-white mb-4">Quick Links</h4>
-              <ul className="space-y-2">
-                <li><a href="#how-it-works" className="text-gray-400 hover:text-white transition-colors">How it works</a></li>
-                <li><a href="#features" className="text-gray-400 hover:text-white transition-colors">Features</a></li>
-                <li><a href="#faq" className="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
-                <li><button onClick={scrollToForm} className="text-gray-400 hover:text-white transition-colors">Join Waitlist</button></li>
-              </ul>
+            <div className="border-t border-purple-500/20 mt-12 pt-8 text-center">
+              <p className="text-gray-400 text-sm">
+                &copy; 2025 DoodLance. All rights reserved. • 
+                <span className="text-purple-300 font-medium"> Launching first in Chennai</span>
+              </p>
             </div>
-            
-            {/* Contact */}
-            <div>
-              <h4 className="font-semibold text-white mb-4">Connect</h4>
-              <ul className="space-y-2">
-                <li><span className="text-gray-400">Chennai, India</span></li>
-                <li><span className="text-gray-400">hello@doodlance.com</span></li>
-                <li><span className="text-gray-400">Early Access Only</span></li>
-              </ul>
-            </div>
-          </div>
-          
-          <div className="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500">
-            <p>&copy; 2025 DoodLance. All rights reserved. • Launching first in Chennai</p>
           </div>
         </div>
       </footer>
