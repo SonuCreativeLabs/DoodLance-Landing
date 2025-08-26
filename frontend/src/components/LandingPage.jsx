@@ -672,8 +672,15 @@ export const LandingPage = () => {
       {showForm && (
         <section id="signup-form" className="py-20 px-6 relative" style={{background: '#0A0A0A'}}>
           <div className="absolute inset-0 overflow-hidden">
-            <div className="absolute top-10 left-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+            <div className="absolute top-10 left-1/4 w-96 h-96 bg-purple-600/8 rounded-full blur-3xl"></div>
+            <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-purple-500/8 rounded-full blur-3xl"></div>
+            {/* Add subtle grid pattern */}
+            <div className="absolute inset-0 opacity-5">
+              <div className="absolute inset-0" style={{
+                backgroundImage: 'linear-gradient(rgba(107, 70, 193, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(107, 70, 193, 0.1) 1px, transparent 1px)',
+                backgroundSize: '50px 50px'
+              }}></div>
+            </div>
           </div>
           <div className="container mx-auto relative z-10">
             <WaitlistForm onSuccess={handleFormSuccess} />
