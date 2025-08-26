@@ -181,34 +181,35 @@ export const LandingPage = () => {
             </Button>
           </div>
 
-          {/* Phone Mockup Visual */}
-          <div className="relative max-w-md mx-auto">
-            <div className="bg-gray-900 rounded-3xl p-6 border border-gray-700 shadow-2xl">
-              <div className="bg-gray-800 rounded-xl p-4 mb-4">
+          {/* Phone Mockup Visual - Enhanced */}
+          <div className="relative max-w-md mx-auto animate-fade-in-up" style={{animationDelay: '0.8s'}}>
+            <div className="absolute inset-0 bg-gradient-to-r from-purple-600/20 to-purple-500/20 rounded-3xl blur-xl transform rotate-6"></div>
+            <div className="relative bg-gradient-to-br from-gray-800 to-gray-900 rounded-3xl p-6 border border-purple-500/30 shadow-2xl backdrop-blur-sm hover:transform hover:scale-105 transition-all duration-500 group">
+              <div className="bg-gradient-to-br from-gray-700 to-gray-800 rounded-xl p-4 mb-4 border border-gray-600/50">
                 <div className="flex items-center justify-center space-x-4 mb-3">
                   <Badge 
-                    className="bg-purple-600 text-white cursor-pointer hover:bg-purple-700 transition-all"
+                    className="bg-gradient-to-r from-purple-600 to-purple-700 text-white cursor-pointer hover:from-purple-500 hover:to-purple-600 transition-all duration-300 transform hover:scale-110"
                     onClick={() => trackEvent('toggle_role_click', { role: 'client' })}
                   >
                     Client
                   </Badge>
-                  <div className="text-gray-500">↔</div>
+                  <div className="text-purple-400 font-bold text-lg animate-pulse">↔</div>
                   <Badge 
                     variant="outline" 
-                    className="border-gray-600 text-gray-400 cursor-pointer hover:border-purple-500 hover:text-purple-400 transition-all"
+                    className="border-purple-500/50 text-purple-300 cursor-pointer hover:border-purple-400 hover:text-purple-200 hover:bg-purple-500/10 transition-all duration-300 transform hover:scale-110"
                     onClick={() => trackEvent('toggle_role_click', { role: 'expert' })}
                   >
                     Expert
                   </Badge>
                 </div>
                 
-                <div className="bg-gray-700 rounded-lg p-3 flex items-center space-x-2">
-                  <Search className="w-5 h-5 text-purple-400" />
-                  <span className="text-gray-300 text-sm">Find web developers near me...</span>
+                <div className="bg-gradient-to-r from-gray-600 to-gray-700 rounded-lg p-3 flex items-center space-x-2 border border-gray-500/30 group-hover:border-purple-500/50 transition-all duration-300">
+                  <Search className="w-5 h-5 text-purple-400 animate-pulse" />
+                  <span className="text-gray-200 text-sm">Find web developers near me...</span>
                 </div>
               </div>
               
-              <div className="text-center text-xs text-gray-500">
+              <div className="text-center text-xs text-purple-300 font-medium">
                 AI-powered dual interface
               </div>
             </div>
@@ -217,50 +218,61 @@ export const LandingPage = () => {
       </section>
 
       {/* Value Proposition */}
-      <section className="py-20 px-6 bg-gray-900">
-        <div className="container mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
+      <section className="py-20 px-6 relative overflow-hidden" style={{background: '#0F0F0F'}}>
+        {/* Floating Elements */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-10 left-10 w-32 h-32 bg-purple-600/5 rounded-full blur-2xl animate-bounce" style={{animationDelay: '1s', animationDuration: '3s'}}></div>
+          <div className="absolute bottom-20 right-20 w-48 h-48 bg-purple-500/5 rounded-full blur-2xl animate-bounce" style={{animationDelay: '2s', animationDuration: '4s'}}></div>
+        </div>
+        
+        <div className="container mx-auto relative z-10">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-gradient-to-r from-white to-purple-200 bg-clip-text text-transparent">
             Why DoodLance?
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-purple-700 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <div className="text-center group hover:transform hover:-translate-y-2 transition-all duration-300">
+              <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-purple-700 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:shadow-lg group-hover:shadow-purple-500/30 transition-all duration-300 group-hover:scale-110">
                 <MapPin className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-lg font-semibold mb-2">Local-first</h3>
-              <p className="text-gray-400">Find nearby experts fast</p>
+              <h3 className="text-lg font-semibold mb-2 text-white group-hover:text-purple-200 transition-colors">Local-first</h3>
+              <p className="text-gray-400 group-hover:text-gray-300 transition-colors">Find nearby experts fast</p>
             </div>
             
-            <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-purple-700 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <div className="text-center group hover:transform hover:-translate-y-2 transition-all duration-300">
+              <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-purple-700 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:shadow-lg group-hover:shadow-purple-500/30 transition-all duration-300 group-hover:scale-110">
                 <Zap className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-lg font-semibold mb-2">AI-powered search & matching</h3>
-              <p className="text-gray-400">Smart recommendations</p>
+              <h3 className="text-lg font-semibold mb-2 text-white group-hover:text-purple-200 transition-colors">AI-powered search & matching</h3>
+              <p className="text-gray-400 group-hover:text-gray-300 transition-colors">Smart recommendations</p>
             </div>
             
-            <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-purple-700 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <div className="text-center group hover:transform hover:-translate-y-2 transition-all duration-300">
+              <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-purple-700 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:shadow-lg group-hover:shadow-purple-500/30 transition-all duration-300 group-hover:scale-110">
                 <Shield className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-lg font-semibold mb-2">Escrow payments</h3>
-              <p className="text-gray-400">Your money is protected</p>
+              <h3 className="text-lg font-semibold mb-2 text-white group-hover:text-purple-200 transition-colors">Escrow payments</h3>
+              <p className="text-gray-400 group-hover:text-gray-300 transition-colors">Your money is protected</p>
             </div>
             
-            <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-purple-700 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <div className="text-center group hover:transform hover:-translate-y-2 transition-all duration-300">
+              <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-purple-700 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:shadow-lg group-hover:shadow-purple-500/30 transition-all duration-300 group-hover:scale-110">
                 <Coins className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-lg font-semibold mb-2">Earn Dood Coins</h3>
-              <p className="text-gray-400">Rewards for clients & experts</p>
+              <h3 className="text-lg font-semibold mb-2 text-white group-hover:text-purple-200 transition-colors">Earn Dood Coins</h3>
+              <p className="text-gray-400 group-hover:text-gray-300 transition-colors">Rewards for clients & experts</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* How It Works */}
-      <section id="how-it-works" className="py-20 px-6">
+      <section id="how-it-works" className="py-20 px-6 relative" style={{background: '#101010'}}>
+        {/* Geometric Background */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-0 left-1/4 w-1 h-full bg-gradient-to-b from-transparent via-purple-500/20 to-transparent"></div>
+          <div className="absolute top-0 right-1/4 w-1 h-full bg-gradient-to-b from-transparent via-purple-500/20 to-transparent"></div>
+        </div>
         <div className="container mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-16">
             How It Works
