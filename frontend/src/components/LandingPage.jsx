@@ -1,0 +1,609 @@
+import React, { useState, useEffect } from 'react';
+import { Button } from './ui/button';
+import { Card, CardContent } from './ui/card';
+import { Badge } from './ui/badge';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './ui/accordion';
+import { 
+  Search, 
+  Shield, 
+  Coins, 
+  Users, 
+  MapPin, 
+  Star, 
+  ArrowRight, 
+  Smartphone, 
+  CheckCircle,
+  Zap,
+  Award,
+  Globe,
+  Menu,
+  X
+} from 'lucide-react';
+import { WaitlistForm, SuccessState } from './WaitlistForm';
+import { trackEvent } from '../utils/mock';
+
+export const LandingPage = () => {
+  const [showForm, setShowForm] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [successData, setSuccessData] = useState(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    trackEvent('view_page');
+  }, []);
+
+  const handleFormSuccess = (data) => {
+    setSuccessData(data);
+    setShowSuccess(true);
+    setShowForm(false);
+  };
+
+  const scrollToForm = () => {
+    trackEvent('click_cta_hero');
+    setShowForm(true);
+    setTimeout(() => {
+      document.getElementById('signup-form')?.scrollIntoView({ 
+        behavior: 'smooth',
+        block: 'center'
+      });
+    }, 100);
+  };
+
+  const toggleMobileMenu = () => {
+    setMobileMenuOpen(!mobileMenuOpen);
+  };
+
+  if (showSuccess) {
+    return (
+      <div className="min-h-screen bg-gray-950 pt-20">
+        <div className="container mx-auto px-6 py-12">
+          <SuccessState userData={successData} />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-950 text-white">
+      {/* Sticky Navigation */}
+      <nav className="fixed top-0 w-full bg-gray-950/90 backdrop-blur-sm border-b border-gray-800 z-50">
+        <div className="container mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-gradient-to-r from-purple-600 to-purple-700 rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold text-sm">D</span>
+              </div>
+              <span className="text-xl font-bold text-white">DoodLance</span>
+            </div>
+            
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex items-center space-x-8">
+              <a href="#how-it-works" className="text-gray-300 hover:text-white transition-colors">
+                How it works
+              </a>
+              <a href="#features" className="text-gray-300 hover:text-white transition-colors">
+                Features
+              </a>
+              <a href="#faq" className="text-gray-300 hover:text-white transition-colors">
+                FAQ
+              </a>
+              <Button 
+                onClick={scrollToForm}
+                className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 rounded-xl"
+              >
+                Join Early Access
+              </Button>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <button 
+              className="md:hidden text-white"
+              onClick={toggleMobileMenu}
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+
+          {/* Mobile Navigation */}
+          {mobileMenuOpen && (
+            <div className="md:hidden mt-4 pb-4 border-t border-gray-800">
+              <div className="flex flex-col space-y-4 pt-4">
+                <a 
+                  href="#how-it-works" 
+                  className="text-gray-300 hover:text-white transition-colors"
+                  onClick={toggleMobileMenu}
+                >
+                  How it works
+                </a>
+                <a 
+                  href="#features" 
+                  className="text-gray-300 hover:text-white transition-colors"
+                  onClick={toggleMobileMenu}
+                >
+                  Features
+                </a>
+                <a 
+                  href="#faq" 
+                  className="text-gray-300 hover:text-white transition-colors"
+                  onClick={toggleMobileMenu}
+                >
+                  FAQ
+                </a>
+                <Button 
+                  onClick={() => {
+                    scrollToForm();
+                    toggleMobileMenu();
+                  }}
+                  className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 rounded-xl w-full"
+                >
+                  Join Early Access
+                </Button>
+              </div>
+            </div>
+          )}
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="pt-32 pb-20 px-6">
+        <div className="container mx-auto text-center">
+          <Badge className="mb-6 bg-purple-900/50 text-purple-300 border-purple-700">
+            <MapPin className="w-4 h-4 mr-2" />
+            Launching first in Chennai
+          </Badge>
+          
+          <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+            Your Local Expert Marketplace.
+          </h1>
+          
+          <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
+            Hire trusted experts or offer your skills, powered by AI. One app. Two modes.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+            <Button 
+              onClick={scrollToForm}
+              size="lg"
+              className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white px-8 py-4 rounded-xl text-lg font-semibold transition-all transform hover:scale-105"
+            >
+              Join Early Access
+              <ArrowRight className="ml-2 w-5 h-5" />
+            </Button>
+            <Button 
+              onClick={scrollToForm}
+              variant="outline" 
+              size="lg"
+              className="border-gray-600 text-gray-300 hover:border-purple-500 hover:text-white px-8 py-4 rounded-xl text-lg"
+            >
+              I'm an Expert
+            </Button>
+          </div>
+
+          {/* Phone Mockup Visual */}
+          <div className="relative max-w-md mx-auto">
+            <div className="bg-gray-900 rounded-3xl p-6 border border-gray-700 shadow-2xl">
+              <div className="bg-gray-800 rounded-xl p-4 mb-4">
+                <div className="flex items-center justify-center space-x-4 mb-3">
+                  <Badge 
+                    className="bg-purple-600 text-white cursor-pointer hover:bg-purple-700 transition-all"
+                    onClick={() => trackEvent('toggle_role_click', { role: 'client' })}
+                  >
+                    Client
+                  </Badge>
+                  <div className="text-gray-500">↔</div>
+                  <Badge 
+                    variant="outline" 
+                    className="border-gray-600 text-gray-400 cursor-pointer hover:border-purple-500 hover:text-purple-400 transition-all"
+                    onClick={() => trackEvent('toggle_role_click', { role: 'expert' })}
+                  >
+                    Expert
+                  </Badge>
+                </div>
+                
+                <div className="bg-gray-700 rounded-lg p-3 flex items-center space-x-2">
+                  <Search className="w-5 h-5 text-purple-400" />
+                  <span className="text-gray-300 text-sm">Find web developers near me...</span>
+                </div>
+              </div>
+              
+              <div className="text-center text-xs text-gray-500">
+                AI-powered dual interface
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Value Proposition */}
+      <section className="py-20 px-6 bg-gray-900">
+        <div className="container mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
+            Why DoodLance?
+          </h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="text-center">
+              <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-purple-700 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <MapPin className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-lg font-semibold mb-2">Local-first</h3>
+              <p className="text-gray-400">Find nearby experts fast</p>
+            </div>
+            
+            <div className="text-center">
+              <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-purple-700 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <Zap className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-lg font-semibold mb-2">AI-powered search & matching</h3>
+              <p className="text-gray-400">Smart recommendations</p>
+            </div>
+            
+            <div className="text-center">
+              <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-purple-700 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <Shield className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-lg font-semibold mb-2">Escrow payments</h3>
+              <p className="text-gray-400">Your money is protected</p>
+            </div>
+            
+            <div className="text-center">
+              <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-purple-700 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <Coins className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-lg font-semibold mb-2">Earn Dood Coins</h3>
+              <p className="text-gray-400">Rewards for clients & experts</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section id="how-it-works" className="py-20 px-6">
+        <div className="container mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-16">
+            How It Works
+          </h2>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            {/* For Clients */}
+            <div>
+              <h3 className="text-2xl font-bold mb-8 text-purple-400">For Clients</h3>
+              
+              <div className="space-y-6">
+                <div className="flex items-start space-x-4">
+                  <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-sm font-bold">
+                    1
+                  </div>
+                  <div>
+                    <h4 className="font-semibold mb-2">Search & Hire Directly</h4>
+                    <p className="text-gray-400">Use the AI search bar to find the right local expert instantly.</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start space-x-4">
+                  <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-sm font-bold">
+                    2
+                  </div>
+                  <div>
+                    <h4 className="font-semibold mb-2">Post a Smarter Job</h4>
+                    <p className="text-gray-400">Describe your need; AI creates a clear job post for you.</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start space-x-4">
+                  <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-sm font-bold">
+                    3
+                  </div>
+                  <div>
+                    <h4 className="font-semibold mb-2">Get Matched & Hire</h4>
+                    <p className="text-gray-400">Verified experts apply; review, chat, hire with escrow.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            {/* For Experts */}
+            <div>
+              <h3 className="text-2xl font-bold mb-8 text-purple-400">For Experts</h3>
+              
+              <div className="space-y-6">
+                <div className="flex items-start space-x-4">
+                  <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-sm font-bold">
+                    1
+                  </div>
+                  <div>
+                    <h4 className="font-semibold mb-2">Create Profile</h4>
+                    <p className="text-gray-400">Showcase skills, location, and availability.</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start space-x-4">
+                  <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-sm font-bold">
+                    2
+                  </div>
+                  <div>
+                    <h4 className="font-semibold mb-2">Get AI-Matched Work</h4>
+                    <p className="text-gray-400">Receive relevant local opportunities.</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start space-x-4">
+                  <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-sm font-bold">
+                    3
+                  </div>
+                  <div>
+                    <h4 className="font-semibold mb-2">Earn Securely</h4>
+                    <p className="text-gray-400">Escrow protection + bonus Dood Coins for successful jobs.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Feature Cards */}
+      <section id="features" className="py-20 px-6 bg-gray-900">
+        <div className="container mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-16">
+            Features That Matter
+          </h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <Card className="bg-gray-800 border-gray-700 hover:border-purple-500 transition-all duration-300 hover:transform hover:-translate-y-2">
+              <CardContent className="p-6">
+                <Search className="w-12 h-12 text-purple-400 mb-4" />
+                <h3 className="text-xl font-semibold mb-3">AI Search & Match</h3>
+                <p className="text-gray-400">
+                  Smart AI understands your needs and connects you with the perfect local expert instantly.
+                </p>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-gray-800 border-gray-700 hover:border-purple-500 transition-all duration-300 hover:transform hover:-translate-y-2">
+              <CardContent className="p-6">
+                <Shield className="w-12 h-12 text-purple-400 mb-4" />
+                <h3 className="text-xl font-semibold mb-3">Escrow Payments</h3>
+                <p className="text-gray-400">
+                  Client money is protected until work is done. Safe for everyone.
+                </p>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-gray-800 border-gray-700 hover:border-purple-500 transition-all duration-300 hover:transform hover:-translate-y-2">
+              <CardContent className="p-6">
+                <Coins className="w-12 h-12 text-purple-400 mb-4" />
+                <h3 className="text-xl font-semibold mb-3">Dood Coins Rewards</h3>
+                <p className="text-gray-400">
+                  Earn rewards for referrals, timely delivery, and verified profiles.
+                </p>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-gray-800 border-gray-700 hover:border-purple-500 transition-all duration-300 hover:transform hover:-translate-y-2">
+              <CardContent className="p-6">
+                <Smartphone className="w-12 h-12 text-purple-400 mb-4" />
+                <h3 className="text-xl font-semibold mb-3">Dual Interface</h3>
+                <p className="text-gray-400">
+                  Switch between Client and Expert modes instantly. One account for everything.
+                </p>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-gray-800 border-gray-700 hover:border-purple-500 transition-all duration-300 hover:transform hover:-translate-y-2">
+              <CardContent className="p-6">
+                <MapPin className="w-12 h-12 text-purple-400 mb-4" />
+                <h3 className="text-xl font-semibold mb-3">Local Discovery</h3>
+                <p className="text-gray-400">
+                  Map and listings tuned for nearby results. Find experts in your neighborhood.
+                </p>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-gray-800 border-gray-700 hover:border-purple-500 transition-all duration-300 hover:transform hover:-translate-y-2">
+              <CardContent className="p-6">
+                <Star className="w-12 h-12 text-purple-400 mb-4" />
+                <h3 className="text-xl font-semibold mb-3">Reputation & Reviews</h3>
+                <p className="text-gray-400">
+                  Verified jobs build trust. Transparent ratings for quality assurance.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Social Proof */}
+      <section className="py-12 px-6">
+        <div className="container mx-auto text-center">
+          <div className="flex flex-wrap justify-center items-center gap-6">
+            <Badge className="bg-purple-900/50 text-purple-300 border-purple-700 px-4 py-2">
+              <Award className="w-4 h-4 mr-2" />
+              Tamilpreneur Grand Sangamam 2025
+            </Badge>
+            <Badge className="bg-purple-900/50 text-purple-300 border-purple-700 px-4 py-2">
+              <Users className="w-4 h-4 mr-2" />
+              Validated by founders & VCs
+            </Badge>
+          </div>
+          <p className="text-gray-400 mt-4">Built for the local community</p>
+        </div>
+      </section>
+
+      {/* Service Areas */}
+      <section className="py-12 px-6 bg-gray-900">
+        <div className="container mx-auto">
+          <Accordion type="single" collapsible className="max-w-2xl mx-auto">
+            <AccordionItem value="areas" className="border-gray-700">
+              <AccordionTrigger className="text-white hover:text-purple-400">
+                <div className="flex items-center">
+                  <MapPin className="w-5 h-5 mr-2" />
+                  Service Areas - Starting in Chennai
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="text-gray-400">
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-2 mt-4">
+                  {[
+                    'Velachery', 'OMR', 'Adyar', 'Tambaram', 'Guindy', 'Madipakkam',
+                    'Pallikaranai', 'Perungudi', 'Tharamani', 'Saidapet', 'Nanganallur',
+                    'Alandur', 'Kottivakkam', 'Ekkatuthangal', 'Medavakkam', 'Sholinganallur',
+                    'Pallavaram', 'Chromepet', 'Thiruvanmiyur', 'Anna Nagar', 'Mylapore',
+                    'T. Nagar', 'Mount Road', 'Ramapuram', 'Manapakkam', 'Porur',
+                    'Kodambakkam', 'Vadapalani'
+                  ].map((area) => (
+                    <Badge key={area} variant="outline" className="border-gray-600 text-gray-400 text-xs">
+                      {area}
+                    </Badge>
+                  ))}
+                  <Badge className="bg-purple-600 text-white text-xs">+ More areas</Badge>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="py-20 px-6">
+        <div className="container mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-16">
+            Frequently Asked Questions
+          </h2>
+          
+          <Accordion type="single" collapsible className="max-w-3xl mx-auto">
+            <AccordionItem value="early-access" className="border-gray-700">
+              <AccordionTrigger className="text-white hover:text-purple-400">
+                When is early access?
+              </AccordionTrigger>
+              <AccordionContent className="text-gray-400">
+                Soon. Join to get notified first and receive bonus Dood Coins at launch.
+              </AccordionContent>
+            </AccordionItem>
+            
+            <AccordionItem value="free" className="border-gray-700">
+              <AccordionTrigger className="text-white hover:text-purple-400">
+                Is the waitlist free?
+              </AccordionTrigger>
+              <AccordionContent className="text-gray-400">
+                Yes, and you'll get bonus Dood Coins at launch for being an early supporter.
+              </AccordionContent>
+            </AccordionItem>
+            
+            <AccordionItem value="both-roles" className="border-gray-700">
+              <AccordionTrigger className="text-white hover:text-purple-400">
+                Can I both hire and work?
+              </AccordionTrigger>
+              <AccordionContent className="text-gray-400">
+                Yes. Switch roles in the same app. One account for everything.
+              </AccordionContent>
+            </AccordionItem>
+            
+            <AccordionItem value="payments" className="border-gray-700">
+              <AccordionTrigger className="text-white hover:text-purple-400">
+                How are payments handled?
+              </AccordionTrigger>
+              <AccordionContent className="text-gray-400">
+                Escrow protects both sides. Client money is held safely until work is completed to satisfaction.
+              </AccordionContent>
+            </AccordionItem>
+            
+            <AccordionItem value="services" className="border-gray-700">
+              <AccordionTrigger className="text-white hover:text-purple-400">
+                What kinds of services?
+              </AccordionTrigger>
+              <AccordionContent className="text-gray-400">
+                From developers and designers to appliance repair, photographers, and event hosts. If it's a skill someone needs, it's on DoodLance.
+              </AccordionContent>
+            </AccordionItem>
+            
+            <AccordionItem value="dood-coins" className="border-gray-700">
+              <AccordionTrigger className="text-white hover:text-purple-400">
+                How do Dood Coins work?
+              </AccordionTrigger>
+              <AccordionContent className="text-gray-400">
+                Earn for signups, referrals, and completed jobs. Redeem on-platform for discounts, premium features, or cash out.
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-20 px-6 bg-gradient-to-r from-purple-900 to-purple-800">
+        <div className="container mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+            Be first when DoodLance launches in your area.
+          </h2>
+          <p className="text-xl text-purple-200 mb-8 max-w-2xl mx-auto">
+            Join thousands of early users getting ready to transform how local work gets done.
+          </p>
+          <Button 
+            onClick={scrollToForm}
+            size="lg"
+            className="bg-white text-purple-800 hover:bg-gray-100 px-8 py-4 rounded-xl text-lg font-semibold transition-all transform hover:scale-105"
+          >
+            Join Early Access
+            <ArrowRight className="ml-2 w-5 h-5" />
+          </Button>
+        </div>
+      </section>
+
+      {/* Signup Form */}
+      {showForm && (
+        <section id="signup-form" className="py-20 px-6 bg-gray-950">
+          <div className="container mx-auto">
+            <WaitlistForm onSuccess={handleFormSuccess} />
+          </div>
+        </section>
+      )}
+
+      {/* Footer */}
+      <footer className="bg-gray-900 border-t border-gray-800 py-16 px-6">
+        <div className="container mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            {/* Brand */}
+            <div className="md:col-span-2">
+              <div className="flex items-center space-x-2 mb-4">
+                <div className="w-8 h-8 bg-gradient-to-r from-purple-600 to-purple-700 rounded-lg flex items-center justify-center">
+                  <span className="text-white font-bold text-sm">D</span>
+                </div>
+                <span className="text-xl font-bold text-white">DoodLance</span>
+              </div>
+              <p className="text-gray-400 mb-4 max-w-md">
+                Your local expert marketplace. Hire anyone. For anything. From anywhere.
+              </p>
+              <p className="text-sm text-gray-500">
+                Built for the local community with AI-powered matching and secure payments.
+              </p>
+            </div>
+            
+            {/* Quick Links */}
+            <div>
+              <h4 className="font-semibold text-white mb-4">Quick Links</h4>
+              <ul className="space-y-2">
+                <li><a href="#how-it-works" className="text-gray-400 hover:text-white transition-colors">How it works</a></li>
+                <li><a href="#features" className="text-gray-400 hover:text-white transition-colors">Features</a></li>
+                <li><a href="#faq" className="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
+                <li><button onClick={scrollToForm} className="text-gray-400 hover:text-white transition-colors">Join Waitlist</button></li>
+              </ul>
+            </div>
+            
+            {/* Contact */}
+            <div>
+              <h4 className="font-semibold text-white mb-4">Connect</h4>
+              <ul className="space-y-2">
+                <li><span className="text-gray-400">Chennai, India</span></li>
+                <li><span className="text-gray-400">hello@doodlance.com</span></li>
+                <li><span className="text-gray-400">Early Access Only</span></li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500">
+            <p>&copy; 2025 DoodLance. All rights reserved. • Launching first in Chennai</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
