@@ -467,23 +467,26 @@ export const LandingPage = () => {
       {/* Social Proof */}
       <section className="py-12 px-6 relative" style={{background: '#0D0D0D'}}>
         <div className="absolute inset-0 bg-gradient-to-r from-purple-600/5 via-transparent to-purple-600/5"></div>
-        <div className="container mx-auto text-center">
-          <div className="flex flex-wrap justify-center items-center gap-6">
-            <Badge className="bg-purple-900/50 text-purple-300 border-purple-700 px-4 py-2">
-              <Award className="w-4 h-4 mr-2" />
+        <div className="container mx-auto text-center relative z-10">
+          <div className="flex flex-wrap justify-center items-center gap-6 animate-fade-in-up">
+            <Badge className="bg-gradient-to-r from-purple-900/60 to-purple-800/60 text-purple-200 border-purple-600/50 px-6 py-3 backdrop-blur-sm hover:transform hover:scale-105 transition-all duration-300">
+              <Award className="w-5 h-5 mr-2" />
               Tamilpreneur Grand Sangamam 2025
             </Badge>
-            <Badge className="bg-purple-900/50 text-purple-300 border-purple-700 px-4 py-2">
-              <Users className="w-4 h-4 mr-2" />
+            <Badge className="bg-gradient-to-r from-purple-900/60 to-purple-800/60 text-purple-200 border-purple-600/50 px-6 py-3 backdrop-blur-sm hover:transform hover:scale-105 transition-all duration-300">
+              <Users className="w-5 h-5 mr-2" />
               Validated by founders & VCs
             </Badge>
           </div>
-          <p className="text-gray-400 mt-4">Built for the local community</p>
+          <p className="text-gray-300 mt-4 text-lg font-medium">Built for the local community</p>
         </div>
       </section>
 
       {/* Service Areas */}
-      <section className="py-12 px-6 bg-gray-900">
+      <section className="py-12 px-6 relative" style={{background: '#121212'}}>
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-purple-500/30 to-transparent"></div>
+        </div>
         <div className="container mx-auto">
           <Accordion type="single" collapsible className="max-w-2xl mx-auto">
             <AccordionItem value="areas" className="border-gray-700">
