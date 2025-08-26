@@ -144,13 +144,62 @@ export const LandingPage = () => {
         </div>
       </nav>
 
-      {/* Hero Section */}
+      {/* Hero Section with Enhanced Background */}
       <section className="pt-32 pb-20 px-6 relative overflow-hidden" style={{background: '#111111'}}>
-        {/* Animated Background Elements */}
+        {/* Complex Animated Background Elements */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-32 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute -bottom-40 -left-32 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}}></div>
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-r from-purple-600/5 to-purple-500/5 rounded-full blur-3xl"></div>
+          {/* Large floating orbs */}
+          <div className="absolute -top-40 -right-32 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute -bottom-40 -left-32 w-96 h-96 bg-purple-500/15 rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}}></div>
+          
+          {/* Central gradient overlay */}
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-gradient-to-r from-purple-600/8 to-purple-500/8 rounded-full blur-3xl"></div>
+          
+          {/* Geometric grid pattern */}
+          <div className="absolute inset-0 opacity-5">
+            <div className="absolute inset-0" style={{
+              backgroundImage: 'radial-gradient(circle at 2px 2px, #6B46C1 2px, transparent 0)',
+              backgroundSize: '80px 80px'
+            }}></div>
+          </div>
+          
+          {/* Diagonal lines */}
+          <div className="absolute top-0 left-1/4 w-1 h-full bg-gradient-to-b from-transparent via-purple-500/20 to-transparent transform rotate-12"></div>
+          <div className="absolute top-0 right-1/3 w-1 h-full bg-gradient-to-b from-transparent via-purple-400/15 to-transparent transform -rotate-12"></div>
+          
+          {/* Floating particles */}
+          <div className="absolute top-20 left-20 w-3 h-3 bg-purple-400/30 rounded-full animate-bounce" style={{animationDelay: '0s', animationDuration: '4s'}}></div>
+          <div className="absolute top-40 right-40 w-2 h-2 bg-purple-300/40 rounded-full animate-bounce" style={{animationDelay: '1s', animationDuration: '3s'}}></div>
+          <div className="absolute bottom-32 left-1/3 w-4 h-4 bg-purple-500/25 rounded-full animate-bounce" style={{animationDelay: '2s', animationDuration: '5s'}}></div>
+          <div className="absolute top-60 left-2/3 w-2 h-2 bg-purple-600/35 rounded-full animate-bounce" style={{animationDelay: '1.5s', animationDuration: '3.5s'}}></div>
+          
+          {/* Curved lines */}
+          <svg className="absolute top-0 left-0 w-full h-full opacity-10" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style={{stopColor: '#6B46C1', stopOpacity: 0.3}} />
+                <stop offset="100%" style={{stopColor: '#5E35B1', stopOpacity: 0.1}} />
+              </linearGradient>
+            </defs>
+            <path d="M0,400 Q300,200 600,300 T1200,250" stroke="url(#purpleGrad)" strokeWidth="2" fill="none" opacity="0.6">
+              <animate attributeName="d" dur="20s" repeatCount="indefinite" values="
+                M0,400 Q300,200 600,300 T1200,250;
+                M0,350 Q300,250 600,200 T1200,300;
+                M0,400 Q300,200 600,300 T1200,250
+              "/>
+            </path>
+            <path d="M0,600 Q400,400 800,500 T1200,450" stroke="url(#purpleGrad)" strokeWidth="1.5" fill="none" opacity="0.4">
+              <animate attributeName="d" dur="25s" repeatCount="indefinite" values="
+                M0,600 Q400,400 800,500 T1200,450;
+                M0,550 Q400,450 800,400 T1200,500;
+                M0,600 Q400,400 800,500 T1200,450
+              "/>
+            </path>
+          </svg>
+          
+          {/* Corner accent elements */}
+          <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-purple-600/20 to-transparent"></div>
+          <div className="absolute bottom-0 left-0 w-40 h-40 bg-gradient-to-tr from-purple-500/15 to-transparent"></div>
         </div>
         
         <div className="container mx-auto text-center relative z-10">
