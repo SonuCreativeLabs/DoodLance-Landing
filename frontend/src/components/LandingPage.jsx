@@ -273,81 +273,93 @@ export const LandingPage = () => {
           <div className="absolute top-0 left-1/4 w-1 h-full bg-gradient-to-b from-transparent via-purple-500/20 to-transparent"></div>
           <div className="absolute top-0 right-1/4 w-1 h-full bg-gradient-to-b from-transparent via-purple-500/20 to-transparent"></div>
         </div>
-        <div className="container mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-16">
+        <div className="container mx-auto relative z-10">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 bg-gradient-to-r from-white to-purple-200 bg-clip-text text-transparent">
             How It Works
           </h2>
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             {/* For Clients */}
-            <div>
-              <h3 className="text-2xl font-bold mb-8 text-purple-400">For Clients</h3>
-              
-              <div className="space-y-6">
-                <div className="flex items-start space-x-4">
-                  <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-sm font-bold">
-                    1
-                  </div>
-                  <div>
-                    <h4 className="font-semibold mb-2">Search & Hire Directly</h4>
-                    <p className="text-gray-400">Use the AI search bar to find the right local expert instantly.</p>
-                  </div>
-                </div>
+            <div className="relative">
+              <div className="absolute -inset-4 bg-gradient-to-r from-purple-600/10 to-purple-500/10 rounded-2xl blur-xl opacity-50"></div>
+              <div className="relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-purple-500/20 hover:border-purple-500/40 transition-all duration-300">
+                <h3 className="text-2xl font-bold mb-8 text-purple-300 flex items-center">
+                  <Users className="w-8 h-8 mr-3 text-purple-400" />
+                  For Clients
+                </h3>
                 
-                <div className="flex items-start space-x-4">
-                  <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-sm font-bold">
-                    2
+                <div className="space-y-6">
+                  <div className="flex items-start space-x-4 group hover:transform hover:translate-x-2 transition-all duration-300">
+                    <div className="w-10 h-10 bg-gradient-to-r from-purple-600 to-purple-700 rounded-full flex items-center justify-center text-sm font-bold group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                      1
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-2 text-white group-hover:text-purple-200 transition-colors">Search & Hire Directly</h4>
+                      <p className="text-gray-400 group-hover:text-gray-300 transition-colors">Use the AI search bar to find the right local expert instantly.</p>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="font-semibold mb-2">Post a Smarter Job</h4>
-                    <p className="text-gray-400">Describe your need; AI creates a clear job post for you.</p>
+                  
+                  <div className="flex items-start space-x-4 group hover:transform hover:translate-x-2 transition-all duration-300">
+                    <div className="w-10 h-10 bg-gradient-to-r from-purple-600 to-purple-700 rounded-full flex items-center justify-center text-sm font-bold group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                      2
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-2 text-white group-hover:text-purple-200 transition-colors">Post a Smarter Job</h4>
+                      <p className="text-gray-400 group-hover:text-gray-300 transition-colors">Describe your need; AI creates a clear job post for you.</p>
+                    </div>
                   </div>
-                </div>
-                
-                <div className="flex items-start space-x-4">
-                  <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-sm font-bold">
-                    3
-                  </div>
-                  <div>
-                    <h4 className="font-semibold mb-2">Get Matched & Hire</h4>
-                    <p className="text-gray-400">Verified experts apply; review, chat, hire with escrow.</p>
+                  
+                  <div className="flex items-start space-x-4 group hover:transform hover:translate-x-2 transition-all duration-300">
+                    <div className="w-10 h-10 bg-gradient-to-r from-purple-600 to-purple-700 rounded-full flex items-center justify-center text-sm font-bold group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                      3
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-2 text-white group-hover:text-purple-200 transition-colors">Get Matched & Hire</h4>
+                      <p className="text-gray-400 group-hover:text-gray-300 transition-colors">Verified experts apply; review, chat, hire with escrow.</p>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
             
             {/* For Experts */}
-            <div>
-              <h3 className="text-2xl font-bold mb-8 text-purple-400">For Experts</h3>
-              
-              <div className="space-y-6">
-                <div className="flex items-start space-x-4">
-                  <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-sm font-bold">
-                    1
-                  </div>
-                  <div>
-                    <h4 className="font-semibold mb-2">Create Profile</h4>
-                    <p className="text-gray-400">Showcase skills, location, and availability.</p>
-                  </div>
-                </div>
+            <div className="relative">
+              <div className="absolute -inset-4 bg-gradient-to-r from-purple-500/10 to-purple-700/10 rounded-2xl blur-xl opacity-50"></div>
+              <div className="relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-purple-500/20 hover:border-purple-500/40 transition-all duration-300">
+                <h3 className="text-2xl font-bold mb-8 text-purple-300 flex items-center">
+                  <Award className="w-8 h-8 mr-3 text-purple-400" />
+                  For Experts
+                </h3>
                 
-                <div className="flex items-start space-x-4">
-                  <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-sm font-bold">
-                    2
+                <div className="space-y-6">
+                  <div className="flex items-start space-x-4 group hover:transform hover:translate-x-2 transition-all duration-300">
+                    <div className="w-10 h-10 bg-gradient-to-r from-purple-600 to-purple-700 rounded-full flex items-center justify-center text-sm font-bold group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                      1
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-2 text-white group-hover:text-purple-200 transition-colors">Create Profile</h4>
+                      <p className="text-gray-400 group-hover:text-gray-300 transition-colors">Showcase skills, location, and availability.</p>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="font-semibold mb-2">Get AI-Matched Work</h4>
-                    <p className="text-gray-400">Receive relevant local opportunities.</p>
+                  
+                  <div className="flex items-start space-x-4 group hover:transform hover:translate-x-2 transition-all duration-300">
+                    <div className="w-10 h-10 bg-gradient-to-r from-purple-600 to-purple-700 rounded-full flex items-center justify-center text-sm font-bold group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                      2
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-2 text-white group-hover:text-purple-200 transition-colors">Get AI-Matched Work</h4>
+                      <p className="text-gray-400 group-hover:text-gray-300 transition-colors">Receive relevant local opportunities.</p>
+                    </div>
                   </div>
-                </div>
-                
-                <div className="flex items-start space-x-4">
-                  <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-sm font-bold">
-                    3
-                  </div>
-                  <div>
-                    <h4 className="font-semibold mb-2">Earn Securely</h4>
-                    <p className="text-gray-400">Escrow protection + bonus Dood Coins for successful jobs.</p>
+                  
+                  <div className="flex items-start space-x-4 group hover:transform hover:translate-x-2 transition-all duration-300">
+                    <div className="w-10 h-10 bg-gradient-to-r from-purple-600 to-purple-700 rounded-full flex items-center justify-center text-sm font-bold group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                      3
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-2 text-white group-hover:text-purple-200 transition-colors">Earn Securely</h4>
+                      <p className="text-gray-400 group-hover:text-gray-300 transition-colors">Escrow protection + bonus Dood Coins for successful jobs.</p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -357,7 +369,14 @@ export const LandingPage = () => {
       </section>
 
       {/* Feature Cards */}
-      <section id="features" className="py-20 px-6 bg-gray-900">
+      <section id="features" className="py-20 px-6 relative overflow-hidden" style={{background: '#0E0E0E'}}>
+        {/* Animated Grid Background */}
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute inset-0" style={{
+            backgroundImage: 'radial-gradient(circle at 1px 1px, purple 1px, transparent 0)',
+            backgroundSize: '50px 50px'
+          }}></div>
+        </div>
         <div className="container mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-16">
             Features That Matter
